@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Color from "color";
+import Color, { ColorInstance } from "color";
 import { Window } from "./shared/Window";
 import { FlexColumnCenter } from "./shared/FlexColumnCenter";
 import styled, { useTheme } from "styled-components";
@@ -10,8 +10,8 @@ import { useFontSize } from "../hooks/useFontSize";
 import { ColorInput } from "./shared/ColorInput";
 
 interface ColorPickerProps {
-  color: Color,
-  onColorChange: (color: Color) => void
+  color: ColorInstance,
+  onColorChange: (color: ColorInstance) => void
   compact?: boolean
 }
 
@@ -87,8 +87,8 @@ const FlexRow = styled.div`
 
 
 interface NumbersPickerProps {
-  color: Color,
-  onColorChange: (color: Color) => void
+  color: ColorInstance,
+  onColorChange: (color: ColorInstance) => void
   compact?: boolean
 }
 

@@ -1,12 +1,13 @@
 import {MatchedColor} from "../components/Suggestions";
 import {Palette} from "./Palette";
-import Color from "color";
+import Color, {ColorInstance} from "color";
 
 const getDistances = (colorToCompare: string, palettes: Palette[]) => {
+  const target = Color(colorToCompare);
   return palettes.map(palette => {
     return palette.colors.map((color) => {
       const currentPosition = color.position
-      const distance = colorDistanceRGB(Color(colorToCompare).hex(), color.hex)
+      const distance = colorDistance(target, Color(color.hex))
       return {
         distance,
         color: color.hex,
@@ -25,22 +26,11 @@ export const findClosestColors = (colorToCompare: string, palettes: Palette[], l
     .slice(0, limit)
 }
 
-const colorDistanceRGB = (color1: string, color2: string): number => {
-  const rgb1 = hexToRgb(color1)
-  const rgb2 = hexToRgb(color2)
-  return Math.sqrt((rgb2.r - rgb1.r) ** 2 + (rgb2.g - rgb1.g) ** 2 + (rgb2.b - rgb1.b) ** 2)
-}
-
-function hexToRgb(hex: string) {
-  let result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  if (result) {
-    return {
-      r: parseInt(result[1], 16),
-      g: parseInt(result[2], 16),
-      b: parseInt(result[3], 16)
-    };
-  } else return {r: 0, b: 0, g: 0}
-}
+const colorDistance = (color1: ColorInstance, color2: ColorInstance): number => {
+  const [l1, a1, b1] = (color1 as any).oklab().array();
+  const [l2, a2, b2] = (color2 as any).oklab().array();
+  return Math.hypot(l1 - l2, a1 - a2, b1 - b2) * 5; // *5 is close enough to rgb Delta
+};
 
 export const convertColorsToExportString = (paletteColors: string[]) => {
 

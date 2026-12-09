@@ -1,5 +1,5 @@
 import React, {useContext} from "react"
-import Color from "color";
+import { ColorInstance } from "color";
 import {SettingsContext} from "../providers/SettingsProvider";
 import { useTheme } from "styled-components";
 
@@ -8,7 +8,7 @@ export const ColorPickerHeader = (
     headerColor,
     width
   }: {
-    headerColor: Color,
+    headerColor: ColorInstance,
     width: number
   }
 ) => {

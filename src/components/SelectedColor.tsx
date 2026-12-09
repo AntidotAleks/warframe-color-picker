@@ -6,12 +6,12 @@ import {Position} from "../common/Palette";
 import {WarframePalette} from "./shared/WarframePalette";
 import {Waves} from "../assets/Waves";
 import {useTranslation} from "react-i18next";
-import Color from "color";
+import Color, { ColorInstance } from "color";
 
 interface SelectedColorProps {
   paletteName: string,
   colorPosition: Position,
-  onColorChange: (color: Color) => void
+  onColorChange: (color: ColorInstance) => void
 }
 
 export const SelectedColor = (

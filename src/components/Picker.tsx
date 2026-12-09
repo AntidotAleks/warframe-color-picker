@@ -1,12 +1,12 @@
 import React, {Component} from "react";
 import {throttle} from "lodash"
-import Color from "color";
+import Color, { ColorInstance } from "color";
 
 
 type PickerProps = {
   size: number,
-  color: Color,
-  onChange: (color: Color) => void
+  color: ColorInstance,
+  onChange: (color: ColorInstance) => void
 }
 
 export class Picker extends Component<PickerProps> {
@@ -113,12 +113,12 @@ class CanvasPicker {
   private size : number
   private canvas : HTMLCanvasElement
   private quad : Quad
-  public color : Color
+  public color : ColorInstance
   private wheelCursor : WheelCursor
   private quadCursor : QuadCursor
   public drag : Drag = Drag.none
 
-  constructor(size: number, canvas : HTMLCanvasElement, color: Color) {
+  constructor(size: number, canvas : HTMLCanvasElement, color: ColorInstance) {
     this.size = size
     this.wheel = new Wheel(this.size, size/10)
     this.quad = new Quad(this.wheel)
@@ -183,7 +183,7 @@ class CanvasPicker {
     return angle
   }
 
-  public mouseDownEventHandler = (e : any | Event | undefined, onChange: (color: Color) => void) => {
+  public mouseDownEventHandler = (e : any | Event | undefined, onChange: (color: ColorInstance) => void) => {
     e.preventDefault()
     let mousePosition = this.getEventDot(e)
 
@@ -322,7 +322,7 @@ class QuadCursor {
 
 
 
-  public draw = (canvas : HTMLCanvasElement, color: Color, dot : Position) => {
+  public draw = (canvas : HTMLCanvasElement, color: ColorInstance, dot : Position) => {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 

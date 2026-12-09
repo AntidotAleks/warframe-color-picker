@@ -3,7 +3,7 @@ import { findClosestColors } from "../common/helpers";
 import React, {useContext, useEffect, useMemo, useRef, useState} from "react";
 import { MatchedColor } from "../components/Suggestions";
 import { debounce, uniq } from "lodash";
-import Color from "color";
+import Color, { ColorInstance } from "color";
 import { useStickyState } from "./useStickyState";
 import { UrlColorsState, UrlPaletteContext } from "../providers/UrlColorsProvider";
 import { CurrentScreenContext, Screen } from "../providers/CurrentScreenProvider";
@@ -128,7 +128,7 @@ export const useColorPickerLogic = () => {
     setCurrentColorIndex(index);
   }
 
-  const onColorChange = (color: Color) => {
+  const onColorChange = (color: ColorInstance) => {
     const newColors = [...paletteColors]
     newColors[currentColorIndex] = color.toString()
     setPaletteColors(newColors)

@@ -1,5 +1,5 @@
 import React, { ReactNode, useDeferredValue, useEffect, useMemo, useState } from "react";
-import Color from "color";
+import Color, { ColorInstance } from "color";
 import styled, { css } from "styled-components";
 import { useFuzzySearchList, Highlight } from "@nozbe/microfuzz/react"
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete";
@@ -217,7 +217,7 @@ const ResultsItem = styled.li`
 `
 
 interface ColorInputProps {
-  color: Color
+  color: ColorInstance
   onChange: (value: string) => void
   compact?: boolean
 }
