@@ -27,9 +27,15 @@ export const findClosestColors = (colorToCompare: string, palettes: Palette[], l
 }
 
 const colorDistance = (color1: ColorInstance, color2: ColorInstance): number => {
-  const [l1, a1, b1] = (color1 as any).oklab().array();
-  const [l2, a2, b2] = (color2 as any).oklab().array();
-  return Math.hypot(l1 - l2, a1 - a2, b1 - b2) * 5; // *5 is close enough to rgb Delta
+  try {
+    const [l1, a1, b1] = (color1 as any).oklab().array();
+    const [l2, a2, b2] = (color2 as any).oklab().array();
+    return Math.hypot(l1 - l2, a1 - a2, b1 - b2) * 5; // *5 is close enough to rgb Delta
+  } catch {
+    const [r1, g1, b1] = color1.rgb().array();
+    const [r2, g2, b2] = color2.rgb().array();
+    return Math.hypot(r1 - r2, g1 - g2, b1 - b2);
+  }
 };
 
 export const convertColorsToExportString = (paletteColors: string[]) => {
